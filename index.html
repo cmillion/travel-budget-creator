@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Budget</title>
+  <meta name="description" content="Turn trips into budget rows using GSA per diem rates. Runs entirely in the browser.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/ui.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1>Travel Budget</h1>
+      <p class="subtitle">Per-trip budget rows from GSA per diem rates (CONUS)</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" id="export-csv" disabled>Export CSV</button>
+      <button type="button" id="export-xlsx" class="primary" disabled>Export Excel</button>
+      <button type="button" id="open-settings" aria-haspopup="dialog">Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <p id="loading" class="loading">Loading GSA rate data…</p>
+
+    <div class="table-wrap" id="table-wrap" hidden>
+      <table id="budget" class="budget">
+        <caption class="visually-hidden">Trips. Fill Month, Destination, Nights and # ppl; the
+          last row is always blank for adding a trip.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">Origin</th>
+            <th scope="col">Destination</th>
+            <th scope="col">Purpose</th>
+            <th scope="col" class="num">Nights</th>
+            <th scope="col" class="num">M&amp;IE rate</th>
+            <th scope="col" class="num">M&amp;IE</th>
+            <th scope="col" class="num">Hotel rate</th>
+            <th scope="col" class="num">Hotel</th>
+            <th scope="col" class="num">Airfare</th>
+            <th scope="col" class="num">Miles</th>
+            <th scope="col" class="num">Mileage rate</th>
+            <th scope="col" class="num">Mileage</th>
+            <th scope="col" class="num">Ground trans.</th>
+            <th scope="col" class="num">Conf. fee</th>
+            <th scope="col" class="num">Subtotal</th>
+            <th scope="col" class="num"># ppl</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col"><span class="visually-hidden">Notes and row actions</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="17" class="grand-label">Grand total</th>
+            <td class="num calc grand" id="grand-total">$0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <datalist id="places"></datalist>
+
+    <p class="footnote" id="footnote"></p>
+    <p class="disclaimer">Lodging rates exclude taxes. GSA rates are federal maximums, not market
+      prices. Rows are not saved: export to Excel to keep a budget.</p>
+  </main>
+
+  <footer class="page-footer" id="footer"></footer>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form">
+      <h2 id="settings-title">Settings</h2>
+      <p class="hint">Saved in this browser only. Rows that are not overridden pick up new defaults.</p>
+      <div class="fields">
+        <label>Escalation per fiscal year (%)
+          <input name="escalationRate" inputmode="decimal" data-scale="100"></label>
+        <label>First/last day M&amp;IE factor (%)
+          <input name="firstLastDayFactor" inputmode="decimal" data-scale="100"></label>
+        <label>Default airfare ($ per traveler)
+          <input name="airfare" inputmode="decimal"></label>
+        <label>Default ground transport ($ per traveler)
+          <input name="groundTransport" inputmode="decimal"></label>
+        <label>Default conference fee ($ per traveler)
+          <input name="conferenceFee" inputmode="decimal"></label>
+        <label>Default travelers per trip
+          <input name="travelers" inputmode="numeric"></label>
+      </div>
+      <p class="error" id="settings-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="reset-settings">Reset to defaults</button>
+        <button value="close" class="primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

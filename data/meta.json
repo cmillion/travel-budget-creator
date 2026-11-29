@@ -1,0 +1,27 @@
+{
+  "fiscal_year": 2027,
+  "converted_at": "2026-11-29T17:25:54+00:00",
+  "sources": {
+    "zip_file": {
+      "name": "FY2027PerDiemZipCode_Validated090126.xlsx",
+      "url": "https://www.gsa.gov/system/files/FY2027PerDiemZipCode_Validated090126.xlsx",
+      "sha256": "0837f8d7a50bfc1029263b04bec7490873dbe3084554e5128c2ae23ba3eec7f1",
+      "downloaded": "2026-11-29"
+    },
+    "rates_file": {
+      "name": "FY2027_PerDiemRates_Validated090126.xlsx",
+      "url": "https://www.gsa.gov/system/files/FY2027_PerDiemRates_Validated090126.xlsx",
+      "sha256": "818af7d0e568228804f6e8d3d475504cf0c22562544f4d808509fc4aa8790618",
+      "downloaded": "2026-11-29"
+    }
+  },
+  "places": {
+    "name": "geonames-US.zip",
+    "url": "https://download.geonames.org/export/zip/US.zip",
+    "sha256": "43247fdc862e8e253d642e423ab382a51ba357c9dc831d2e553b0d82d57c5c41",
+    "downloaded": "2026-11-29",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "City and county names from GeoNames (geonames.org), licensed under CC BY 4.0"
+  }
+}

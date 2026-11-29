@@ -1,0 +1,18 @@
+{
+  "source_url": "https://www.gsa.gov/travel/plan-book/transportation-airfare-pov-etc/privately-owned-vehicle-pov-mileage-reimbursement",
+  "note": "Privately owned automobile rate when no government vehicle is authorized and available. Copied from the GSA page on 2026-11-29 (page last updated Nov 18, 2026).",
+  "rates": [
+    { "effective": "2017-01-01", "per_mile": 0.535 },
+    { "effective": "2018-01-01", "per_mile": 0.545 },
+    { "effective": "2019-01-01", "per_mile": 0.58 },
+    { "effective": "2020-01-01", "per_mile": 0.575 },
+    { "effective": "2021-01-01", "per_mile": 0.56 },
+    { "effective": "2022-01-01", "per_mile": 0.585 },
+    { "effective": "2022-07-01", "per_mile": 0.625 },
+    { "effective": "2023-01-01", "per_mile": 0.655 },
+    { "effective": "2024-01-01", "per_mile": 0.67 },
+    { "effective": "2025-01-01", "per_mile": 0.70 },
+    { "effective": "2026-01-01", "per_mile": 0.725 },
+    { "effective": "2026-07-01", "per_mile": 0.76 }
+  ]
+}

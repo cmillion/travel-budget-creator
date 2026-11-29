@@ -1,0 +1,9 @@
+{
+  "name": "gsa-travel-budget",
+  "private": true,
+  "type": "module",
+  "description": "No dependencies; package.json only sets ES modules and the test command.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

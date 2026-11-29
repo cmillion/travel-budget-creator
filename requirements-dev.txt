@@ -1,0 +1,4 @@
+# Repository tooling only. The web app has no dependencies.
+pandas>=2.0
+openpyxl>=3.1
+pytest>=8.0
